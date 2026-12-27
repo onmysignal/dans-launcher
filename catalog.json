@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-27T20:02:17.318Z",
+  "games": [
+    {
+      "id": "star-catcher",
+      "title": "Star Catcher",
+      "description": "Pilot a tiny ship, catch falling stars, and dodge the rocks.",
+      "thumbnail": "https://raw.githubusercontent.com/onmysignal/dans-launcher/main/assets/games/star-catcher/thumbnail.png",
+      "hero": "https://raw.githubusercontent.com/onmysignal/dans-launcher/main/assets/games/star-catcher/hero.png",
+      "latestVersion": "0.1.0",
+      "downloadUrl": "https://github.com/onmysignal/star-catcher/releases/download/v0.1.0/star-catcher-0.1.0.zip",
+      "sha256": "ce1fbc1aa8a199cb0e4850b67ac494f460bcf54c34b4f42a7453558de2a136bf",
+      "size": 2626,
+      "entryPoint": "index.html",
+      "type": "web",
+      "releaseDate": "2026-12-27",
+      "patchNotes": "First public build of Star Catcher.\nCatch falling stars with the mouse or arrow keys.\nDodge rocks or lose a life.\nHigh score is saved between launches.",
+      "fullNotesUrl": "https://github.com/onmysignal/star-catcher/releases/tag/v0.1.0",
+      "builds": [
+        {
+          "version": "0.1.0",
+          "releaseDate": "2026-12-27",
+          "patchNotes": "First public build of Star Catcher.\nCatch falling stars with the mouse or arrow keys.\nDodge rocks or lose a life.\nHigh score is saved between launches.",
+          "downloadUrl": "https://github.com/onmysignal/star-catcher/releases/download/v0.1.0/star-catcher-0.1.0.zip",
+          "sha256": "ce1fbc1aa8a199cb0e4850b67ac494f460bcf54c34b4f42a7453558de2a136bf",
+          "size": 2626
+        }
+      ]
+    }
+  ]
+}

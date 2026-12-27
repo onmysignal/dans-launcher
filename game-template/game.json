@@ -1,0 +1,13 @@
+{
+  "id": "my-game",
+  "title": "My Game",
+  "description": "A short description shown in Dan's Launcher.",
+  "type": "web",
+  "entryPoint": "index.html",
+  "version": "0.1.0",
+  "releaseDate": "2026-12-27",
+  "patchNotes": "First public build.",
+  "thumbnail": "art/thumbnail.png",
+  "hero": "art/hero.png",
+  "repo": "onmysignal/my-game"
+}

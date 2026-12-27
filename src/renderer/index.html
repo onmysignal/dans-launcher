@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' dans-art: data:; style-src 'self' 'unsafe-inline'; script-src 'self'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dan's Launcher</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-shade"></div>
+
+    <header class="titlebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">DAN'S LAUNCHER</span>
+      </div>
+      <nav class="tabs">
+        <button class="tab active" data-tab="play" id="tabPlay">Play</button>
+        <button class="tab" data-tab="all" id="tabAll">All games</button>
+      </nav>
+      <div class="titlebar-right">
+        <div class="update-pill" id="updatePill">
+          <span class="dot"></span>
+          <span id="updatePillText">Launcher 0.1.0</span>
+        </div>
+        <button class="settings-btn" id="settingsBtn">Settings</button>
+        <div class="window-controls">
+          <button id="minBtn" title="Minimize">─</button>
+          <button id="maxBtn" title="Maximize">☐</button>
+          <button id="closeBtn" title="Close">✕</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="thumbs" id="thumbStrip"></section>
+
+    <main class="play-view" id="playView">
+      <div class="game-copy">
+        <h1 id="gameTitle">Loading…</h1>
+        <p id="gameDescription"></p>
+        <div class="actions">
+          <div class="play-split">
+            <button class="play-btn" id="playBtn">Play</button>
+            <button class="play-more" id="playMore" aria-label="More play options">▾</button>
+            <div class="play-menu hidden" id="playMenu">
+              <button data-action="play">Play</button>
+              <button data-action="previous" id="playPreviousBtn">Play previous version</button>
+              <button data-action="rollback" id="rollbackBtn">Roll back to previous version</button>
+            </div>
+          </div>
+          <button class="folder-btn" id="folderBtn">Open folder</button>
+        </div>
+        <p class="status-line" id="statusLine"></p>
+        <p class="status-sub" id="statusSub"></p>
+      </div>
+
+      <aside class="side-cards">
+        <article class="card" id="notesCard">
+          <h2 id="notesTitle">What's new</h2>
+          <ul id="notesList"></ul>
+          <button class="text-link" id="fullNotesBtn">Full notes</button>
+        </article>
+        <article class="card" id="buildsCard">
+          <h2>Newest builds</h2>
+          <div id="buildsList"></div>
+        </article>
+      </aside>
+    </main>
+
+    <main class="all-view hidden" id="allView">
+      <h1>All games</h1>
+      <p class="all-lead">Every game published to the catalog appears here automatically.</p>
+      <div class="all-grid" id="allGrid"></div>
+    </main>
+
+    <div class="overlay hidden" id="settingsOverlay">
+      <div class="dialog">
+        <h2>Settings</h2>
+        <dl id="settingsList"></dl>
+        <button class="folder-btn" id="refreshBtn">Check for new games</button>
+        <button class="text-link" id="closeSettingsBtn">Close</button>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="notesOverlay">
+      <div class="dialog">
+        <h2 id="fullNotesTitle">Patch notes</h2>
+        <pre id="fullNotesBody"></pre>
+        <button class="text-link" id="closeNotesBtn">Close</button>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+name: Publish game
+
+on:
+  workflow_call:
+    secrets:
+      CATALOG_TOKEN:
+        required: true
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: onmysignal/dans-launcher
+          path: .dans-launcher
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Read game metadata
+        id: meta
+        run: |
+          node -e "const g=require('./game.json'); if(!g.id||!g.version) process.exit(1); console.log('id='+g.id); console.log('version='+g.version)" >> "$GITHUB_OUTPUT"
+      - name: Check whether this version is already released
+        id: existing
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "v${{ steps.meta.outputs.version }}" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Pack, create the GitHub Release, and dispatch a catalog update
+        if: steps.existing.outputs.exists != 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CATALOG_TOKEN: ${{ secrets.CATALOG_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node .dans-launcher/scripts/publish-game.js publish --game-dir .

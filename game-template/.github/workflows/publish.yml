@@ -1,0 +1,14 @@
+name: Publish game
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - game.json
+  workflow_dispatch:
+
+jobs:
+  publish:
+    uses: onmysignal/dans-launcher/.github/workflows/publish-game.yml@main
+    secrets:
+      CATALOG_TOKEN: ${{ secrets.CATALOG_TOKEN }}

@@ -1,0 +1,11 @@
+{
+  "appName": "Dan's Launcher",
+  "githubOwner": "onmysignal",
+  "githubRepo": "dans-launcher",
+  "catalogUrl": "https://raw.githubusercontent.com/onmysignal/dans-launcher/main/catalog.json",
+  "releasesApiUrl": "https://api.github.com/repos/onmysignal/dans-launcher/releases/latest",
+  "releasesPageUrl": "https://github.com/onmysignal/dans-launcher/releases",
+  "releasesDownloadBaseUrl": "https://github.com/onmysignal/dans-launcher/releases",
+  "catalogPollIntervalMs": 180000,
+  "libraryFolderName": "Dans Launcher"
+}

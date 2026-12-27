@@ -1,0 +1,13 @@
+{
+  "id": "star-catcher",
+  "title": "Star Catcher",
+  "description": "Pilot a tiny ship, catch falling stars, and dodge the rocks.",
+  "type": "web",
+  "entryPoint": "index.html",
+  "version": "0.1.0",
+  "releaseDate": "2026-12-27",
+  "patchNotes": "First public build of Star Catcher.\nCatch falling stars with the mouse or arrow keys.\nDodge rocks or lose a life.\nHigh score is saved between launches.",
+  "thumbnail": "art/thumbnail.png",
+  "hero": "art/hero.png",
+  "repo": "onmysignal/star-catcher"
+}

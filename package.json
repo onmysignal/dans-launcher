@@ -1,0 +1,85 @@
+{
+  "name": "dans-launcher",
+  "version": "0.1.0",
+  "description": "Dan's Launcher: a Windows desktop game launcher that auto-adds and auto-updates every game published to its catalog.",
+  "author": "Den Chew",
+  "license": "MIT",
+  "private": true,
+  "main": "src/main/index.js",
+  "scripts": {
+    "start": "node scripts/publish-game.js publish --game-dir games/star-catcher --local --out dist/local-cdn && electron . --local",
+    "start:prod": "electron .",
+    "demo": "node scripts/demo.js",
+    "test": "node --test tests/*.test.js",
+    "pack:sample": "node scripts/publish-game.js publish --game-dir games/star-catcher --local --out dist/local-cdn",
+    "publish-game": "node scripts/publish-game.js",
+    "dist:win": "electron-builder --win nsis --x64 --publish never",
+    "dist:win:zip": "electron-builder --win zip --x64 --publish never"
+  },
+  "build": {
+    "appId": "com.onmysignal.danslauncher",
+    "productName": "Dan's Launcher",
+    "copyright": "Copyright \u00a9 Den Chew",
+    "directories": {
+      "output": "dist-installer",
+      "buildResources": "assets"
+    },
+    "files": [
+      "src/**/*",
+      "launcher.config.json",
+      "catalog.json",
+      "assets/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "catalog.json",
+        "to": "catalog.json"
+      },
+      {
+        "from": "assets",
+        "to": "assets"
+      },
+      {
+        "from": "launcher.config.json",
+        "to": "launcher.config.json"
+      }
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.png",
+      "artifactName": "DansLauncher-Setup-${version}.${ext}",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Dan's Launcher",
+      "uninstallDisplayName": "Dan's Launcher",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "onmysignal",
+      "repo": "dans-launcher"
+    }
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9",
+    "extract-zip": "^2.0.1"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  }
+}
