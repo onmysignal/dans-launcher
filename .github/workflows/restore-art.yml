@@ -1,0 +1,47 @@
+name: Restore art
+
+# Temporary one-shot workflow: the launcher's PNG art could not be uploaded as
+# binary through the API, so it is committed here base64-encoded and decoded
+# back into the exact original files. This workflow removes itself afterwards.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".restore-art/**"
+
+permissions:
+  contents: write
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode art and verify git blob hashes
+        run: |
+          set -euo pipefail
+          decode() { # b64 target expected_blob_sha
+            mkdir -p "$(dirname "$2")"
+            base64 -d "$1" > "$2"
+            actual="$(git hash-object "$2")"
+            if [ "$actual" != "$3" ]; then echo "hash mismatch for $2: $actual != $3"; exit 1; fi
+            echo "ok $2 $actual"
+          }
+          decode .restore-art/hero.png.b64 assets/games/star-catcher/hero.png 5f08912d36f42767941af5711b483dddf6330eab
+          decode .restore-art/hero.png.b64 games/star-catcher/art/hero.png 5f08912d36f42767941af5711b483dddf6330eab
+          decode .restore-art/hero.png.b64 game-template/art/hero.png 5f08912d36f42767941af5711b483dddf6330eab
+          decode .restore-art/thumbnail.png.b64 assets/games/star-catcher/thumbnail.png 2776ee7ffaecbe55e3567076a37c36f8a3df2598
+          decode .restore-art/thumbnail.png.b64 games/star-catcher/art/thumbnail.png 2776ee7ffaecbe55e3567076a37c36f8a3df2598
+          decode .restore-art/thumbnail.png.b64 game-template/art/thumbnail.png 2776ee7ffaecbe55e3567076a37c36f8a3df2598
+          decode .restore-art/icon.png.b64 assets/icon.png ad0150bf554c752d38d739f479ba8246adfc3aa3
+      - name: Commit restored art and remove temporary files
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/games/star-catcher/hero.png games/star-catcher/art/hero.png game-template/art/hero.png assets/games/star-catcher/thumbnail.png games/star-catcher/art/thumbnail.png game-template/art/thumbnail.png assets/icon.png
+          git rm -r -q .restore-art
+          git rm -q .github/workflows/restore-art.yml
+          git commit -m "Restore launcher and game art (PNG files)"
+          git push origin HEAD:main
